@@ -2,6 +2,8 @@
 
 **Client-side WebRTC diagnostics: ICE/NAT checks, live connection stats, data-channel latency & throughput — runs 100% in your browser.**
 
+**Live demo:** https://shunichi19990314-oss.github.io/webrtc-diagnostics/
+
 The classic `test.webrtc.org` is long gone, but the questions it answered haven't gone away: *Why can't this peer connect? Is my NAT symmetric? What does my connection actually look like right now?* WebRTC Diagnostics brings those checks back as a small, modern, dependency-free web page you can open anywhere — including from GitHub Pages.
 
 No servers, no sign-up, no uploads. The only network traffic the page generates is the STUN traffic of the tests themselves.
@@ -58,7 +60,7 @@ npm run preview    # serve the production build
 
 ## Deploy
 
-The repo ships a GitHub Actions workflow (`.github/workflows/pages.yml`) that builds the site and deploys it to **GitHub Pages** on every push to `main`. Enable Pages in the repository settings with source **GitHub Actions** and it just works. Any static host works too — `npm run build` produces a self-contained `dist/` with relative asset paths.
+The repo ships a GitHub Actions workflow (`.github/workflows/pages.yml`) that builds the site and deploys it to **GitHub Pages** on every push to `main` — Pages is already enabled (source: GitHub Actions), so the live demo updates automatically. Any static host works too — `npm run build` produces a self-contained `dist/` with relative asset paths.
 
 ## Privacy
 
