@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Client-side WebRTC diagnostics: ICE/NAT checks, live connection stats, data-channel latency & throughput — runs 100% in your browser"
+    />
+    <title>WebRTC Diagnostics</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>WebRTC Diagnostics</h1>
+      <p class="tagline">
+        ICE &amp; NAT checks, live connection stats, and data-channel tests —
+        100% in your browser. No servers, no uploads, no tracking.
+      </p>
+    </header>
+
+    <main>
+      <section class="card" id="ice-card">
+        <h2>1 · ICE gathering &amp; NAT behavior</h2>
+        <p class="hint">
+          Gathers ICE candidates against each STUN server below, then compares the
+          server-reflexive (srflx) endpoints to infer how your NAT assigns mappings.
+        </p>
+        <div class="stun-inputs">
+          <label>
+            STUN server A
+            <input id="stun-a" type="text" value="stun:stun.l.google.com:19302" spellcheck="false" />
+          </label>
+          <label>
+            STUN server B
+            <input id="stun-b" type="text" value="stun:stun.cloudflare.com:3478" spellcheck="false" />
+          </label>
+        </div>
+        <div class="row">
+          <button id="run-ice" class="primary">Run ICE / NAT test</button>
+          <span id="ice-status" class="status"></span>
+        </div>
+        <div id="nat-result" class="nat-result" hidden>
+          <div class="nat-label" id="nat-label"></div>
+          <p id="nat-explanation"></p>
+        </div>
+        <div class="table-wrap">
+          <table id="candidate-table" hidden>
+            <thead>
+              <tr>
+                <th>STUN server</th>
+                <th>Type</th>
+                <th>Protocol</th>
+                <th>Address</th>
+                <th>Port</th>
+                <th>Related</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="loopback-card">
+        <h2>2 · Loopback call &amp; live stats</h2>
+        <p class="hint">
+          Two peer connections in this page stream a generated video feed to each
+          other, so you can watch real <code>getStats()</code> numbers update once
+          per second.
+        </p>
+        <div class="row">
+          <button id="start-loopback" class="primary">Start loopback call</button>
+          <button id="stop-loopback" disabled>Stop</button>
+          <span id="loopback-status" class="status"></span>
+        </div>
+        <div class="video-row">
+          <figure>
+            <div id="local-preview" class="video-slot"></div>
+            <figcaption>Source (generated canvas)</figcaption>
+          </figure>
+          <figure>
+            <video id="remote-video" class="video-slot" autoplay muted playsinline></video>
+            <figcaption>Received stream</figcaption>
+          </figure>
+        </div>
+        <div class="stats-grid">
+          <div class="stat"><span class="stat-name">RTT</span><span class="stat-value" id="stat-rtt">—</span></div>
+          <div class="stat"><span class="stat-name">Jitter</span><span class="stat-value" id="stat-jitter">—</span></div>
+          <div class="stat"><span class="stat-name">Packets lost</span><span class="stat-value" id="stat-loss">—</span></div>
+          <div class="stat"><span class="stat-name">Frame rate</span><span class="stat-value" id="stat-fps">—</span></div>
+          <div class="stat"><span class="stat-name">Bitrate</span><span class="stat-value" id="stat-bitrate">—</span></div>
+        </div>
+        <canvas id="stats-chart" width="720" height="180"></canvas>
+      </section>
+
+      <section class="card" id="dc-card">
+        <h2>3 · Data channel latency &amp; throughput</h2>
+        <p class="hint">
+          Runs over the loopback call's data channel. If the call is not running
+          yet, it will be started for you.
+        </p>
+        <div class="row">
+          <button id="run-latency" class="primary">Run latency test (20 pings)</button>
+          <button id="run-throughput" class="primary">Run throughput test (4 MB)</button>
+          <span id="dc-status" class="status"></span>
+        </div>
+        <pre id="dc-result" class="result-box" hidden></pre>
+      </section>
+
+      <section class="card" id="export-card">
+        <h2>4 · Export report</h2>
+        <p class="hint">Bundle everything measured so far into a file you can share.</p>
+        <div class="row">
+          <button id="download-json" class="primary">Download JSON report</button>
+          <button id="copy-summary">Copy text summary</button>
+          <span id="export-status" class="status"></span>
+        </div>
+        <pre id="summary-preview" class="result-box" hidden></pre>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Everything runs locally in your browser — the only network traffic is the
+        STUN binding requests to the servers you configure above.
+        <a href="https://github.com/shunichi19990314-oss/webrtc-diagnostics">Source on GitHub</a> · MIT License
+      </p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
